@@ -1,7 +1,8 @@
-
-ID,LOCATION,SEVIRITY,STATUS
-LS120,Sindhupalchowk,🔴High,✅Verified
-LS119,Mustang,🟡Low,⌛Pending
-LS118,Myagdi,🟠Medium,✅Verified
-LS117,Dolakha,🟡Low,✅Verified
-LS116,Rasuwa,🟠Medium,⌛Pending
+ID,LOCATION,LATITUDE,LONGITUDE,DATE,SEVERITY,DESCRIPTION,STATUS
+LS120,Sindhupalchowk,27.754,85.73,2026-11-20,High,Sample landslide report,Verified
+LS119,Mustang,28.784,83.729,2026-11-18,Low,Sample landslide report,Pending
+LS118,Myagdi,28.347,83.568,2026-11-15,Medium,Sample landslide report,Verified
+LS117,Dolakha,27.67,86.05,2026-11-12,Low,Sample landslide report,Verified
+LS116,Rasuwa,28.11,85.3,2026-11-10,Medium,Sample landslide report,Pending
+SA351B3CB9,Gulmi,28.0636,83.24353,2026-11-27,High,LANDSLIDE WAS SEEN,Pending
+SAA3598D44,MUGLIN,27.85628,84.56436,2026-11-27,High,landslide,Pending

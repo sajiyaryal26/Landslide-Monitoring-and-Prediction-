@@ -1,4 +1,6 @@
 import streamlit as st
+import pandas as pd
+from firebase_manager import read_data
 st.markdown("""
 <style>
     .hero {
@@ -43,11 +45,6 @@ with col2:
 with col3:
     st.markdown(":yellow[⌛35]")
     st.write("**Pending**")
-
-data = {
-    "ID" : ["LS120" , "LS119" , "LS118" , "LS117" , "LS116"],
-    "LOCATION" : ["Sindhupalchowk", "Mustang" , "Myagdi" , "Dolakha" , "Rasuwa"],
-    "SEVIRITY" : ["🔴High" , "🟡Low" , "🟠Medium","🟡Low", "🟠Medium"],
-    "STATUS" : ["✅Verified", "⌛Pending" , "✅Verified" , "✅Verified", "⌛Pending"]
-}
-st.dataframe(data)
+data = read_data()
+dataDF = pd.DataFrame.from_dict(data, orient = "index")
+st.dataframe(dataDF, use_container_width = True)
