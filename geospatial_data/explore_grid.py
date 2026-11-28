@@ -27,7 +27,7 @@ print(grid.columns.tolist())
 
 # Load the landslide inventory
 excel_path = folder / "LandslideDatabase.xlsx"
-inventory = pd.read_excel(excel_path)
+inventory = pd.read_excel(excel_path)  # variable storing the spreadsheet data.
 
 print("\nINVENTORY FIRST 5 ROWS:")
 print(inventory.head())
@@ -46,12 +46,16 @@ print(grid[["GRID_ID", "sum_incide", "sum_lossnp", "sum_deathn"]].head(15))
 print("\nINCIDENT COUNT SUMMARY:")
 print(grid["sum_incide"].describe())
 
+# Finding the 10 highest-count cells
+
 print("\nCELLS WITH THE HIGHEST INCIDENT COUNTS:")
 print(
     grid[["GRID_ID", "sum_incide"]]
     .sort_values("sum_incide", ascending=False)
     .head(10)
 )
+# Counting cells with and without recorded incidents
+
 print("\nCELLS WITH INCIDENTS:")
 print((grid["sum_incide"] > 0).sum())
 
@@ -61,6 +65,7 @@ print((grid["sum_incide"] == 0).sum())
 print("\nTOTAL INCIDENTS ACROSS ALL CELLS:")
 print(grid["sum_incide"].sum())
 # Prepare the grid for Sajiya's map
+# creates an independent copy of the selected data
 grid_map = grid[["GRID_ID", "sum_incide", "geometry"]].copy()
 
 # Convert coordinates to the format used by web maps
