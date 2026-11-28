@@ -35,16 +35,26 @@ st.markdown("""
     <p> Track, explore and report landslide information across Nepal </p> 
 </div>
 """, unsafe_allow_html = True)
-col1,col2,col3 = st.columns(3)
-with col1:
-    st.markdown(":blue[📋 120]")
-    st.write("**Total Report**")
-with col2:
-    st.markdown(":green[✅85]")
-    st.write("**Verified**")
-with col3:
-    st.markdown(":yellow[⌛35]")
-    st.write("**Pending**")
 data = read_data()
 dataDF = pd.DataFrame.from_dict(data, orient = "index")
+if not dataDF.empty:
+
+    total = len(dataDF)
+    verified = (dataDF["status"] == "Verified").sum()
+    pending = (dataDF["status"] == "Pending").sum()
+
+else:
+    total = 0
+    verified = 0
+    pending = 0
+col1,col2,col3 = st.columns(3)
+with col1:
+    st.markdown(f":blue[📋 {total}]")
+    st.write("**Total Report**")
+with col2:
+    st.markdown(f":green[✅ {verified}]")
+    st.write("**Verified**")
+with col3:
+    st.markdown(f":yellow[⌛ {pending}]")
+    st.write("**Pending**")
 st.dataframe(dataDF, use_container_width = True)
