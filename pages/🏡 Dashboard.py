@@ -37,6 +37,7 @@ st.markdown("""
 """, unsafe_allow_html = True)
 data = read_data()
 dataDF = pd.DataFrame.from_dict(data, orient = "index")
+dataDF = dataDF.reset_index(drop=True)
 if not dataDF.empty:
 
     total = len(dataDF)

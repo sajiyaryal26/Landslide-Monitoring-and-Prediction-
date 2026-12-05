@@ -24,26 +24,6 @@ def createmap():
         control=True
     ).add_to(mapObject)
 
-    # OpenTopoMap
-    folium.TileLayer(
-        tiles="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
-        attr="Map data: © OpenStreetMap contributors, SRTM | Map style: © OpenTopoMap",
-        name="OpenTopoMap",
-        control=True
-    ).add_to(mapObject)
-
-    # Satellite
-    folium.TileLayer(
-        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        attr="Tiles © Esri",
-        name="Satellite",
-        control=True
-    ).add_to(mapObject)
-
-    # =====================================
-    # OUR ADDITION: Historical Landslide Grid
-    # =====================================
-
     geojson_path = (
         Path(__file__).resolve().parent
         / "geospatial_data"
@@ -91,9 +71,7 @@ def createmap():
         )
     ).add_to(mapObject)
 
-    # =====================================
-    # SAJIYA'S ORIGINAL CODE: DO NOT CHANGE
-    # =====================================
+
 
     verified = folium.FeatureGroup(name="Verified")
     pending = folium.FeatureGroup(name="Pending")
