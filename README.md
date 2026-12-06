@@ -1,72 +1,72 @@
-# LandslideWatch Nepal
 
-### A Landslide Monitoring and Awareness Platform for Nepal
+LandslideWatch Nepal
 
-## About the Project
+A Landslide Monitoring and Awareness Platform for Nepal
 
-LandslideWatch Nepal is a project that aims to make landslide-related geographical information more accessible through an interactive web application.
+About the Project
 
-Nepal's mountainous terrain and seasonal rainfall make landslides a recurring natural hazard. This project focuses on visualizing historical landslide information, collecting reported risky locations, and exploring the use of machine learning to analyze landslide-related data.
+LandslideWatch Nepal is a project developed to make landslide-related geographical information in Nepal more accessible through an interactive web application.
 
-## Objectives
+Nepal's mountainous terrain and seasonal rainfall make landslides a recurring natural hazard. This project focuses on visualizing historical landslide information, collecting reports of risky locations, and using machine learning to explore terrain susceptibility.
 
-- Visualize historical landslide information across Nepal.
-- Allow users to submit locations they consider risky, along with their coordinates and descriptions.
-- Display submitted locations on an interactive map.
-- Explore geographical and environmental factors related to landslide incidents.
-- Make landslide-related information easier to access and understand.
+Objectives
 
-## Planned Features
+The main objectives of this project are to visualize historical landslide information across Nepal, allow users to report locations they consider risky, display submitted locations on an interactive map, explore geographical factors related to landslide incidents, and make landslide-related information easier to access and understand.
 
-### Interactive Map
+Features
 
-An interactive map of Nepal built using Folium, where users can explore geographical information and reported locations.
+Interactive Map
 
-### Report Risky Locations
+An interactive map of Nepal built using Folium, where users can explore historical landslide information and reported locations.
 
-Users can submit a place name, latitude, longitude, and description. The submitted information is stored in Firebase and displayed as a marker on the map.
+Report Risky Locations
 
-### Historical Landslide Visualization
+Users can submit a place name, latitude, longitude, and description. Reports are stored using Firebase and displayed on the map.
 
-The project uses Nepal's hexagonal geographical grid to explore the distribution of recorded landslide incidents. The processed geographical data can be used to display incident counts across different areas.
+Historical Landslide Visualization
 
-### Machine Learning Analysis
+The project uses Nepal's hexagonal geographical grid to visualize recorded landslide incidents across different areas.
 
-A machine learning component is being developed to explore relationships between geographical and environmental factors and historical landslide incidents.
+The geographical data is processed using GeoPandas and displayed in GeoJSON format.
 
-## Technologies Used
+Machine Learning-Based Terrain Susceptibility
 
-- Python
-- Streamlit
-- Folium
-- GeoPandas
-- Pandas
-- Firebase
-- Scikit-learn
+The project includes a Random Forest model that uses geographical features such as elevation, slope and historical landslide counts to estimate terrain susceptibility.
 
-## Dataset
+Users can select a district or enter a specific place to explore the model's result.
+
+Weather conditions are selected manually. The application does not currently fetch live weather information.
+
+The model is experimental and does not provide guaranteed predictions of future landslides.
+
+Technologies Used
+
+Python, Streamlit, Folium, GeoPandas, Pandas, Firebase, Scikit-learn and Geopy.
+
+Dataset
 
 The project uses the publicly available dataset:
 
-**Landslide Inventories for Nepal: Database 2010–2021**
+Landslide Inventories for Nepal: Database 2010–2021
 
 Source: https://zenodo.org/records/10410752
 
 The geographical dataset contains a hexagonal grid covering Nepal, along with geographical and landslide-related attributes.
 
-For historical map preparation, the following fields are being used:
+For historical map preparation, the following fields are used:
 
-- `GRID_ID` – Identifier for each grid cell.
-- `sum_incide` – Recorded incident count field.
-- `geometry` – Geographical boundaries of each cell.
+GRID_ID: Identifier for each grid cell.
+
+sum_incide: Recorded incident count field.
+
+geometry: Geographical boundaries of each cell.
 
 The selected geographical data is processed using GeoPandas and exported in GeoJSON format for map integration.
 
-## Team
+Team
 
 Developed by a team of three students for DevFest Nepal 2026 – Agents of Change Buildathon.
 
-## Project Status
+Project Status
 
-Currently under development. The team is working on the map, geographical data processing, and machine learning components.
-
+Currently under development. The team is continuing to improve the interactive map, geographical data visualization and machine learning components.
