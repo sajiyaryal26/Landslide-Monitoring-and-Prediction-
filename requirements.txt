@@ -1,7 +1,14 @@
-geopy
+
+streamlit
 pandas
 scikit-learn
-openpyxxl
+openpyxl
 geopandas
 shapely
+geopy
 streamlit-geolocation
+pyrebase4
+python-dotenv
+google-genai
+rapidfuzz
+folium
